@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT Logical Transition Practice Test</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --background-color: #f8f9fa;
+            --text-color: #343a40;
+            --card-background: #ffffff;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: var(--card-background);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        h2, h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Forms and Inputs */
+        input[type="text"], select {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        /* Buttons */
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        .btn-success:hover {
+            background-color: #1e7e34;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+        .btn-danger:hover {
+            background-color: #bd2130;
+        }
+
+        /* Quiz Specific Styles */
+        .question-title {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .option {
+            padding: 10px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .option:hover {
+            background-color: #e9ecef;
+            border-color: var(--primary-color);
+        }
+
+        .selected {
+            background-color: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .correct {
+            background-color: var(--success-color) !important;
+            color: white;
+        }
+
+        .incorrect {
+            background-color: var(--danger-color) !important;
+            color: white;
+        }
+
+        .hint-box {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #ffeeba;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        /* Results Page Styles */
+        .results-summary {
+            font-size: 1.2em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .incorrect-solution {
+            border: 1px solid var(--danger-color);
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            background-color: #f8d7da;
+        }
+
+        .solution-math {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        
+        .solution-math p, .solution-math ul, .solution-math ol {
+            margin: 5px 0;
+        }
+        
+        .theory-box {
+            border-left: 5px solid var(--primary-color);
+            padding: 10px;
+            margin: 10px 0;
+            background-color: #f0f8ff;
+        }
+        
+        .tts-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        .tts-controls select {
+             width: 250px;
+        }
+    </style>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+</head>
+<body>
+    <header>
+        <h1>SAT Logical Transition Practice Test</h1>
+    </header>
+
+    <div class="container">
+        <div id="app-container">
+            <div class="card">
+                <h2>SAT Logical Transition Question Strategy</h2>
+                <p>This section focuses on the fastest way to solve logical transition questions, which test your ability to understand the relationship between two sentences.</p>
+                <input type="text" id="student-name" placeholder="Enter your name" value="">
+                <div class="tts-controls">
+                    <select id="voice-select"></select>
+                    <button onclick="speakContent('home-content-for-tts')">Start Reading</button>
+                </div>
+                <button class="btn-success" onclick="startTest()">Start Practice (20 Questions)</button>
+            </div>
+            
+            <div class="card" id="home-content-for-tts">
+                <h2>Logical Transition</h2>
+                
+                <div class="methodology-section">
+                    <h3>Example Question</h3>
+                    <p><strong>Question:</strong></p>
+                    <p>If the formation of Earth’s mantle had been purely a product of core differentiation—whereby heavier elements sink toward the core and lighter elements rise—the upper mantle would be depleted of heavy siderophile elements. Siderophiles are much more abundant in the mantle than predicted in that model, however. _______ extraterrestrial material containing siderophiles, likely from asteroid or comet impacts, almost certainly accreted to Earth following core differentiation.</p>
+                    <p>Which choice completes the text with the most logical transition? </p>
+                    <p>A) That said, B) Hence, C) For example, D) Likewise,</p>
+                </div>
+                
+                <hr>
+
+                <h3>Fastest Strategy (1–2 seconds)</h3>
+                <p>The core strategy for logical transition questions is to **identify the relationship** between the sentence before the blank (Sentence A) and the sentence after the blank (Sentence B).</p>
+                
+                <ol>
+                    <li>
+                        <h4>Step 1. Read Sentences A and B.</h4>
+                        <p>Focus only on the sentences immediately surrounding the blank. Sentence A (The observed abundance of siderophiles) presents a **fact** that contradicts the theoretical prediction (The mantle *should* be depleted). Sentence B provides the **conclusion/explanation** for that fact (The material must have come from outside sources).</p>
+                    </li>
+                    <li>
+                        <h4>Step 2. Determine the Logic.</h4>
+                        <p>The logical link is **Cause-and-Effect** or **Premise-to-Conclusion**. The *effect* (high abundance of siderophiles) is stated first, and the *cause* or *conclusion* (extraterrestrial material is the source) follows.</p>
+                    </li>
+                    <li>
+                        <h4>Step 3. Match the Connector.</h4>
+                        <p>Choose the word that signals a logical conclusion or result.</p>
+                    </li>
+                </ol>
+                
+                <hr>
+                
+                <h3>✅ Answer for the Example Question</h3>
+                <div class="solution-math">
+                    <p>Student chooses: <strong>C) For example,</strong> (Incorrect - This signals an illustration, not a result)</p>
+                    <p>Correct answer: <strong>B) Hence,</strong></p>
+                    <p><strong>Solution Logic (因果逻辑关系):</strong></p>
+                    <p>Sentence A states the evidence: Siderophiles are more abundant than the "core differentiation" model predicts (a major problem). Sentence B states the only logical conclusion or result that can explain this anomaly: an external source (extraterrestrial material) must have been added. The transition must signal this cause/effect or premise/conclusion relationship.</p>
+                    <ul>
+                        <li>**Hence:** Correct. Means "for this reason" or "therefore."</li>
+                        <li>**That said:** Incorrect. Signals a concession or shift away from a previous point.</li>
+                        <li>**For example:** Incorrect. Signals an illustration.</li>
+                        <li>**Likewise:** Incorrect. Signals a similarity or comparison.</li>
+                    </ul>
+                    <p>Words like **Hence**, **Therefore**, and **Consequently** are ideal for signaling this cause-and-effect relationship.</p>
+                </div>
+
+                <hr>
+
+                <h3>20 Key SAT Logical Relationships & Connectors</h3>
+                <div class="theory-box">
+                    <ol>
+                        <li>**Cause/Result (Conclusion):** Hence, Therefore, Thus, Consequently, As a result, Accordingly.</li>
+                        <li>**Direct Contrast (Opposition):** However, Nevertheless, Nonetheless, Conversely, On the contrary.</li>
+                        <li>**Concession (Unexpected Shift):** Still, Even so, Admittedly, All the same.</li>
+                        <li>**Addition (Continuing Idea):** Moreover, Furthermore, In addition, Also, Besides.</li>
+                        <li>**Reinforcement (Emphasis):** Indeed, In fact, To be sure.</li>
+                        <li>**Illustration/Example:** For example, For instance, Specifically, That is.</li>
+                        <li>**Similarity/Comparison:** Likewise, Similarly, In the same way.</li>
+                        <li>**Restatement/Clarification:** In other words, That is to say, To put it simply.</li>
+                        <li>**Sequence/Time:** First, Next, Finally, Subsequently, Thereafter.</li>
+                        <li>**Summary/Synthesis:** In conclusion, In summary, To sum up.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const appContainer = document.getElementById('app-container');
+        let currentPage = 'home';
+        let studentName = '';
+        let currentQuestionIndex = 0;
+        let answers = Array(20).fill(null); 
+
+        // --- TTS and Voice Functions (FIXED) ---
+        const synth = window.speechSynthesis;
+        let voices = [];
+        let ttsReady = false;
+
+        function populateVoiceList() {
+            // Filter for English voices, as the content is English.
+            voices = synth.getVoices().filter(voice => voice.lang.startsWith('en'));
+            const voiceSelect = document.getElementById('voice-select');
+            
+            if (voiceSelect) {
+                voiceSelect.innerHTML = '';
+                if (voices.length === 0) {
+                    const option = document.createElement('option');
+                    option.textContent = "No voices loaded (Try refreshing)";
+                    voiceSelect.appendChild(option);
+                    return;
+                }
+                
+                voices.forEach((voice, index) => {
+                    const option = document.createElement('option');
+                    option.textContent = `${voice.name} (${voice.lang})`;
+                    option.setAttribute('data-name', voice.name);
+                    option.value = index;
+                    voiceSelect.appendChild(option);
+                });
+                ttsReady = true;
+            }
+        }
+
+        // Add event listener to ensure voices are loaded
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = populateVoiceList;
+        } else {
+             // Fallback for immediate loading, in case onvoiceschanged doesn't fire
+            setTimeout(populateVoiceList, 100); 
+        }
+
+        function speakContent(elementId) {
+            if (synth.speaking) {
+                synth.cancel();
+                return;
+            }
+            
+            const element = document.getElementById(elementId);
+            if (!element) return;
+
+            // Get text, cleaning up math notation for better reading
+            let text = element.innerText || element.textContent;
+            text = text.replace(/\$/g, ' dollars'); // Replace dollar signs with 'dollars'
+            text = text.replace(/\\pi/g, 'pi');
+            text = text.replace(/\\sqrt/g, ' square root of ');
+            // Replace fraction notation: \frac{p1}{p2} with 'p1 divided by p2'
+            text = text.replace(/\\frac{(\d+)}{(\d+)}/g, (match, p1, p2) => `${p1} divided by ${p2}`);
+            // Remove other LaTeX/Markdown markers that confuse the synthesizer
+            text = text.replace(/\[|\]|\(|\)|\{|\}|\*|_|\\text|\\binom|\\dots|\\cdot|\\le|\\ge|\\times|\\frac|\\pi/g, ' '); 
+            // Simplify double spaces
+            text = text.replace(/\s+/g, ' ').trim();
+
+
+            const voiceSelect = document.getElementById('voice-select');
+            const selectedVoiceIndex = voiceSelect ? voiceSelect.value : 0;
+            const selectedVoice = voices[selectedVoiceIndex];
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.voice = selectedVoice || voices[0];
+            utterance.rate = 1.0;
+            utterance.pitch = 1.0;
+
+            synth.speak(utterance);
+        }
+
+        // --- View Rendering Functions ---
+
+        function typesetMath() {
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+        
+        function startTest() {
+            studentName = document.getElementById('student-name').value || 'Guest Student';
+            currentQuestionIndex = 0;
+            answers = Array(questions.length).fill(null);
+            renderTestPage();
+        }
+
+        function selectAnswer(element, qIndex) {
+            // Remove 'selected' class from all options for the current question
+            const options = document.querySelectorAll('#options-container .option');
+            options.forEach(opt => opt.classList.remove('selected'));
+
+            // Select the clicked option element
+            element.classList.add('selected');
+            
+            // Save the answer
+            answers[qIndex] = element.getAttribute('data-option');
+        }
+
+        function showHint(qIndex) {
+            const hintBox = document.getElementById(`hint-box-${qIndex}`);
+            if (hintBox) {
+                hintBox.style.display = 'block';
+                typesetMath();
+            }
+        }
+
+        function nextQuestion() {
+            if (answers[currentQuestionIndex] === null) {
+                alert("Please select an answer before moving to the next question.");
+                return;
+            }
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderTestPage();
+            } else if (currentQuestionIndex === questions.length - 1) {
+                renderResultsPage();
+            }
+        }
+        
+        function retakeTest() {
+            currentPage = 'home';
+            currentQuestionIndex = 0;
+            answers = Array(questions.length).fill(null);
+            renderHomePage();
+        }
+        
+        function renderHomePage() {
+            appContainer.innerHTML = `
+                <div class="card">
+                    <h2>SAT Logical Transition Question Strategy</h2>
+                    <p>This section focuses on the fastest way to solve logical transition questions, which test your ability to understand the relationship between two sentences.</p>
+                    <input type="text" id="student-name" placeholder="Enter your name" value="${studentName}">
+                    <div class="tts-controls">
+                        <select id="voice-select"></select>
+                        <button onclick="speakContent('home-content-for-tts')">Start Reading</button>
+                    </div>
+                    <button class="btn-success" onclick="startTest()">Start Practice (20 Questions)</button>
+                </div>
+                
+                <div class="card" id="home-content-for-tts">
+                    <h2>Logical Transition</h2>
+                    
+                    <div class="methodology-section">
+                        <h3>Example Question</h3>
+                        <p><strong>Question:</strong></p>
+                        <p>If the formation of Earth’s mantle had been purely a product of core differentiation—whereby heavier elements sink toward the core and lighter elements rise—the upper mantle would be depleted of heavy siderophile elements. Siderophiles are much more abundant in the mantle than predicted in that model, however. _______ extraterrestrial material containing siderophiles, likely from asteroid or comet impacts, almost certainly accreted to Earth following core differentiation.</p>
+                        <p>Which choice completes the text with the most logical transition? </p>
+                        <p>A) That said, B) Hence, C) For example, D) Likewise,</p>
+                    </div>
+                    
+                    <hr>
+
+                    <h3>Fastest Strategy (1–2 seconds)</h3>
+                    <p>The core strategy for logical transition questions is to **identify the relationship** between the sentence before the blank (Sentence A) and the sentence after the blank (Sentence B).</p>
+                    
+                    <ol>
+                        <li>
+                            <h4>Step 1. Read Sentences A and B.</h4>
+                            <p>Focus only on the sentences immediately surrounding the blank. Sentence A (The observed abundance of siderophiles) presents a **fact** that contradicts the theoretical prediction (The mantle *should* be depleted). Sentence B provides the **conclusion/explanation** for that fact (The material must have come from outside sources).</p>
+                        </li>
+                        <li>
+                            <h4>Step 2. Determine the Logic.</h4>
+                            <p>The logical link is **Cause-and-Effect** or **Premise-to-Conclusion**. The *effect* (high abundance of siderophiles) is stated first, and the *cause* or *conclusion* (extraterrestrial material is the source) follows.</p>
+                        </li>
+                        <li>
+                            <h4>Step 3. Match the Connector.</h4>
+                            <p>Choose the word that signals a logical conclusion or result.</p>
+                        </li>
+                    </ol>
+                    
+                    <hr>
+                    
+                    <h3>✅ Answer for the Example Question</h3>
+                    <div class="solution-math">
+                        <p>Student chooses: <strong>C) For example,</strong> (Incorrect - This signals an illustration, not a result)</p>
+                        <p>Correct answer: <strong>B) Hence,</strong></p>
+                        <p><strong>Solution Logic (Cause-and-Effect Relationship):</strong></p>
+                        <p>Sentence A states the evidence: Siderophiles are more abundant than the "core differentiation" model predicts (a major problem). Sentence B states the only logical conclusion or result that can explain this anomaly: an external source (extraterrestrial material) must have been added. The transition must signal this cause/effect or premise/conclusion relationship.</p>
+                        <ul>
+                            <li>**Hence:** Correct. Means "for this reason" or "therefore."</li>
+                            <li>**That said:** Incorrect. Signals a concession or shift away from a previous point.</li>
+                            <li>**For example:** Incorrect. Signals an illustration.</li>
+                            <li>**Likewise:** Incorrect. Signals a similarity or comparison.</li>
+                        </ul>
+                        <p>Words like **Hence**, **Therefore**, and **Consequently** are ideal for signaling this cause-and-effect relationship.</p>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h3>20 Key SAT Logical Relationships & Connectors</h3>
+                    <div class="theory-box">
+                        <ol>
+                            <li>**Cause/Result (Conclusion):** Hence, Therefore, Thus, Consequently, As a result, Accordingly.</li>
+                            <li>**Direct Contrast (Opposition):** However, Nevertheless, Nonetheless, Conversely, On the contrary.</li>
+                            <li>**Concession (Unexpected Shift):** Still, Even so, Admittedly, All the same.</li>
+                            <li>**Addition (Continuing Idea):** Moreover, Furthermore, In addition, Also, Besides.</li>
+                            <li>**Reinforcement (Emphasis):** Indeed, In fact, To be sure.</li>
+                            <li>**Illustration/Example:** For example, For instance, Specifically, That is.</li>
+                            <li>**Similarity/Comparison:** Likewise, Similarly, In the same way.</li>
+                            <li>**Restatement/Clarification:** In other words, That is to say, To put it simply.</li>
+                            <li>**Sequence/Time:** First, Next, Finally, Subsequently, Thereafter.</li>
+                            <li>**Summary/Synthesis:** In conclusion, In summary, To sum up.</li>
+                        </ol>
+                    </div>
+                </div>
+            `;
+            populateVoiceList();
+            typesetMath();
+        }
+
+        function renderTestPage() {
+            currentPage = 'test';
+            const q = questions[currentQuestionIndex];
+            const qNum = currentQuestionIndex + 1;
+            const totalQuestions = questions.length;
+            const selectedAnswer = answers[currentQuestionIndex];
+            
+            appContainer.innerHTML = `
+                <div class="card">
+                    <h2>Practice Question ${qNum} of ${totalQuestions}</h2>
+                    <p>Student: **${studentName}**</p>
+                    <div class="tts-controls">
+                        <select id="voice-select"></select>
+                        <button onclick="speakContent('question-content')">Read Question</button>
+                    </div>
+                    <div id="question-content">
+                        <div class="question-title">${q.q.replace(/_______/, '<span style="border-bottom: 2px solid var(--text-color); margin: 0 5px; display: inline-block; width: 80px;">&nbsp;</span>')}</div>
+                        <div id="options-container">
+                            ${q.options.map((option, index) => `
+                                <div class="option ${selectedAnswer === option.charAt(0) ? 'selected' : ''}" 
+                                     data-option="${option.charAt(0)}" 
+                                     onclick="selectAnswer(this, ${currentQuestionIndex})">
+                                    ${option}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div id="hint-box-${currentQuestionIndex}" class="hint-box">
+                        <p><strong>Hint:</strong></p>
+                        <p>${q.hint}</p>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn-secondary" onclick="showHint(${currentQuestionIndex})">Hint</button>
+                        <button class="btn-success" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            `;
+            // Re-populate voice list on the new page
+            populateVoiceList(); 
+            typesetMath();
+        }
+
+        function renderResultsPage() {
+            currentPage = 'results';
+            let correctCount = 0;
+            const incorrectSolutions = [];
+
+            questions.forEach((q, index) => {
+                const studentAnswer = answers[index];
+                const isCorrect = studentAnswer === q.correct;
+                if (isCorrect) {
+                    correctCount++;
+                } else {
+                    incorrectSolutions.push({
+                        qNum: index + 1,
+                        question: q.q,
+                        studentAnswer: studentAnswer ? studentAnswer : 'N/A',
+                        correctAnswer: q.correct,
+                        solution: q.solution
+                    });
+                }
+            });
+
+            const totalQuestions = questions.length;
+            const reportText = `
+                <div class="results-summary">
+                    <h2>Analysis Report for ${studentName}</h2>
+                    <p>You have completed the practice! You demonstrated excellent focus and diligence in your studies.</p>
+                    <p>You answered **${correctCount}** out of ${totalQuestions} questions correctly.</p>
+                </div>
+                
+                ${incorrectSolutions.length > 0 ? `
+                    <h3>Review of Incorrect Answers</h3>
+                    <p>Please carefully review the solutions for the problems you missed. Use this as an opportunity to reinforce your understanding of the underlying principles of Logical Transition.</p>
+                    <div id="incorrect-solutions-list">
+                    ${incorrectSolutions.map(item => `
+                        <div class="incorrect-solution">
+                            <h4>Question ${item.qNum}</h4>
+                            <p><strong>Original Question:</strong> ${item.question.replace(/_______/, '<span style="border-bottom: 2px solid var(--text-color); margin: 0 5px; display: inline-block; width: 80px;">&nbsp;</span>')}</p>
+                            <p><strong>Your Answer:</strong> Option ${item.studentAnswer}</p>
+                            <p><strong>Correct Answer:</strong> Option ${item.correctAnswer}</p>
+                            <p><strong>Detailed Solution:</strong></p>
+                            <div class="solution-math">${item.solution}</div>
+                        </div>
+                    `).join('')}
+                    </div>
+                ` : `
+                    <h3>Perfect Score!</h3>
+                    <p>You answered all questions correctly. Exceptional work!</p>
+                `}
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn-primary" onclick="retakeTest()">Retake Practice</button>
+                </div>
+            `;
+
+            appContainer.innerHTML = `<div class="card" id="results-report">${reportText}</div>`;
+            typesetMath();
+        }
+
+        // Questions data (20 Logical Transition Questions)
+        const questions = [
+            // Q1: Cause/Result (Hence) - High magnetic field -> complex structure
+            { 
+                q: "For several decades, astronomers puzzled over the unexpected data collected from the exoplanet K2-18b, which seemed to suggest a complex and active internal structure despite its relatively low mass and distance from its star. Recent analysis, however, has confirmed that the planet possesses an exceptionally high magnetic field, one significantly stronger than Jupiter’s, which would generate substantial internal heat and facilitate fluid dynamics within the planet's core and mantle. _______ the unusual geological characteristics and the persistent thermal signatures observed in K2-18b's atmosphere can now be logically explained as a direct consequence of this powerful magnetic dynamo.",
+                options: ["A. Likewise,", "B. Hence,", "C. Nevertheless,", "D. For instance,"], 
+                hint: "The first sentence establishes the cause (strong magnetic field), and the second sentence states the result (explains geological characteristics). The word must signal a conclusion.", 
+                solution: "The relationship is **Cause and Result**. The strong magnetic field (cause) provides the explanation for the observed characteristics (result). **Hence** (meaning therefore) correctly signals this conclusion. Correct Answer: B) Hence", 
+                correct: 'B' 
+            },
+            // Q2: Contrast (However) - Massive but low density
+            { 
+                q: "Jupiter is the most massive planet in our solar system, containing more than two and a half times the mass of all the other planets combined, a fact that would typically suggest an incredibly high internal density. Its sheer gravitational force is responsible for shaping the orbits of the inner planets and clearing debris from the asteroid belt, a colossal effect proportional to its immense size. _______, the planet’s volume is so vast and its composition so dominated by hydrogen and helium that its overall average density remains surprisingly low—less than that of water, a characteristic shared with the other gas giants.",
+                options: ["A. Moreover,", "B. Therefore,", "C. However,", "D. In other words,"], 
+                hint: "The first idea (Jupiter is massive, suggesting high density) is contradicted by the second idea (its density is surprisingly low). The word must signal a direct opposition.", 
+                solution: "The relationship is **Direct Contrast**. The idea of immense mass is contrasted with the reality of low density. **However** correctly signals this opposition. Correct Answer: C) However", 
+                correct: 'C' 
+            },
+            // Q3: Addition (Furthermore) - Wind power + Solar power
+            { 
+                q: "While wind power represents a clean and increasingly affordable source of renewable energy, its major limitation is intermittency: turbines only generate electricity when the wind is blowing, making it an unreliable sole source for large-scale grids. This variability necessitates substantial backup systems or advanced battery storage solutions to maintain a stable supply of power throughout all periods of the day. _______, solar energy, while abundant during daylight hours, offers a complementary approach that can help smooth out the overall power production curve, particularly in regions with high solar irradiation and predictable weather patterns.",
+                options: ["A. Likewise,", "B. Consequently,", "C. Furthermore,", "D. Conversely,"], 
+                hint: "The second sentence introduces another idea (solar energy) that complements the first (wind power). The word must signal an additional point.", 
+                solution: "The relationship is **Addition**. The second sentence adds another necessary component (solar energy) to the renewable energy strategy discussed in the first. **Furthermore** correctly signals the inclusion of a new, related point. Correct Answer: C) Furthermore", 
+                correct: 'C' 
+            },
+            // Q4: Example (For example) - Extinct megafauna -> Mastodons and giant sloths
+            { 
+                q: "The North American continent experienced a rapid and dramatic extinction event approximately 13,000 years ago, leading to the disappearance of a vast array of large mammalian species collectively known as the megafauna. This loss significantly reshaped the ecosystem dynamics and distribution of plant life across the continent's plains and forests, creating a biological landscape unrecognizable to modern scientists. _______, the continent was home to formidable creatures like the Mastodon, the Woolly Mammoth, the dire wolf, and the Giant Ground Sloth, all of which vanished during this relatively short geological period due to environmental shifts or human predation.",
+                options: ["A. Consequently,", "B. For example,", "C. Nevertheless,", "D. In summary,"], 
+                hint: "The first sentence mentions a category (megafauna), and the second sentence lists members of that category (Mastodon, Mammoth, etc.). The word must signal an illustration.", 
+                solution: "The relationship is **Illustration/Example**. The second sentence provides specific examples of the megafauna mentioned in the first. **For example** correctly introduces this list of species. Correct Answer: B) For example", 
+                correct: 'B' 
+            },
+            // Q5: Similarity (Likewise) - Painting and Sculpture skill
+            { 
+                q: "Mastery of oil painting requires an artist to possess an intimate understanding of color theory, perspective, and the nuanced application of light and shadow to create a convincing sense of depth and realism on a two-dimensional surface. This technical skill is typically honed over many years of dedicated practice and study, involving countless sketches and preparatory drawings to train the eye and hand. _______, the creation of a powerful and lasting piece of sculptural art demands a profound knowledge of structural integrity, material properties, and volumetric form, skills that are also only perfected through continuous, rigorous engagement with the chosen medium.",
+                options: ["A. However,", "B. Therefore,", "C. Conversely,", "D. Likewise,"], 
+                hint: "The first sentence discusses the skill needed for painting. The second sentence discusses the comparable skill needed for sculpture. The word must signal a comparison or similarity.", 
+                solution: "The relationship is **Similarity/Comparison**. The second sentence presents a similar requirement for sculpture as the first did for painting. **Likewise** correctly signals that the two ideas share a similar logic. Correct Answer: D) Likewise", 
+                correct: 'D' 
+            },
+            // Q6: Concession (Nevertheless) - Study flawed but conclusions valuable
+            { 
+                q: "The sociological study investigating the impact of remote work on employee productivity contained several acknowledged methodological flaws, including a sample size that was geographically limited to one major metropolitan area and a reliance on self-reported data, which introduced the risk of response bias. These limitations undoubtedly weaken the external validity of the research, preventing its conclusions from being universally applied across all industries or demographics. _______, the study provided compelling qualitative insights into the psychological well-being of the remote employees, offering several valuable, previously undocumented observations about stress management and work-life balance that warrant further investigation.",
+                options: ["A. Consequently,", "B. Furthermore,", "C. Nevertheless,", "D. For instance,"], 
+                hint: "The first sentence points out weaknesses (flaws), and the second sentence follows with an unexpected positive point (valuable insights). The word must signal a concession.", 
+                solution: "The relationship is **Concession**. Despite the weaknesses/flaws (Sentence A), the study still yielded important information (Sentence B). **Nevertheless** (meaning 'in spite of that') correctly signals this unexpected outcome. Correct Answer: C) Nevertheless", 
+                correct: 'C' 
+            },
+            // Q7: Restatement (In other words) - Complex theory -> Simplified explanation
+            { 
+                q: "The theory of punctuated equilibrium posits that evolutionary change is characterized by long periods of stasis, during which species exhibit very little modification, interspersed with relatively brief, rapid bursts of speciation, rather than a slow, gradual, continuous process as described by classical Darwinism. This model challenges traditional paleontological interpretations that often relied on the assumption of uniform change over vast timescales. _______, most species maintain their current form for extended eras, and significant changes leading to new species occur suddenly following major environmental pressures or geographic isolation events.",
+                options: ["A. Consequently,", "B. Therefore,", "C. In other words,", "D. Conversely,"], 
+                hint: "The second sentence simplifies and rephrases the complex idea presented in the first sentence. The word must signal a clarification.", 
+                solution: "The relationship is **Restatement/Clarification**. The second sentence offers a simplified explanation of the complex scientific concept. **In other words** is used to introduce a clearer, simpler version of the preceding idea. Correct Answer: C) In other words", 
+                correct: 'C' 
+            },
+            // Q8: Sequence (Subsequently) - Law passed -> Courts challenged it
+            { 
+                q: "After months of rigorous debate, intense lobbying, and marathon legislative sessions, the controversial new tax reform bill was narrowly passed by the national assembly, marking a significant victory for the ruling political party. The bill was immediately signed into law by the executive branch, officially commencing the forty-five-day implementation period across all federal jurisdictions, despite widespread protests from opposing groups. _______, several advocacy organizations filed immediate legal challenges in the high courts, arguing that various provisions of the law were unconstitutional and seeking an emergency injunction to halt its enforcement pending judicial review.",
+                options: ["A. Still,", "B. Consequently,", "C. Subsequently,", "D. For example,"], 
+                hint: "The second sentence describes an event (legal challenges) that happened chronologically *after* the previous events (the bill passing). The word must signal a time sequence.", 
+                solution: "The relationship is **Sequence/Time**. The legal challenges followed the passing of the bill. **Subsequently** (meaning 'afterward') correctly places the actions in chronological order. Correct Answer: C) Subsequently", 
+                correct: 'C' 
+            },
+            // Q9: Cause/Result (Consequently) - Ice caps melted -> Sea level rose
+            { 
+                q: "Throughout the last century, global atmospheric temperatures have steadily increased at an alarming rate, a direct result of industrial activity and the unchecked release of greenhouse gases into the atmosphere. This pervasive warming trend has been particularly detrimental to polar regions, accelerating the melting rate of glacial ice sheets and vast permanent ice caps in both the Arctic and Antarctic. _______, scientists have observed a measurable and sustained rise in global average sea levels, a phenomenon that threatens coastal communities and low-lying island nations with increased flooding and erosion in the coming decades.",
+                options: ["A. Conversely,", "B. Consequently,", "C. For instance,", "D. That said,"], 
+                hint: "The first sentence describes the cause (ice melting), and the second sentence describes the inevitable result (sea level rise). The word must signal a conclusion.", 
+                solution: "The relationship is **Cause and Result**. The melting of ice (cause) leads to the rise in sea level (result). **Consequently** correctly signals the direct outcome of the preceding event. Correct Answer: B) Consequently", 
+                correct: 'B' 
+            },
+            // Q10: Direct Contrast (Conversely) - Stocks rose -> Bonds stable
+            { 
+                q: "During the quarter marked by unusual market volatility, the technology sector experienced a remarkable surge, with growth stock prices accelerating dramatically as investors reacted positively to several promising advancements in artificial intelligence and semiconductor manufacturing. Investment portfolios heavily weighted toward these high-risk, high-reward equities saw their overall value soar during this period of unprecedented exuberance. _______, government bonds and other fixed-income securities, traditionally favored by cautious investors seeking stability, remained largely unaffected by the sudden boom, retaining their modest, predictable yields.",
+                options: ["A. Conversely,", "B. Therefore,", "C. Moreover,", "D. Indeed,"], 
+                hint: "The first sentence discusses one part of the market (stocks) rising, and the second discusses another part (bonds) remaining stable. The word must signal a clear contrast between the two situations.", 
+                solution: "The relationship is **Direct Contrast**. The behavior of stocks is directly contrasted with the opposite behavior of bonds. **Conversely** correctly introduces this opposing scenario. Correct Answer: A) Conversely", 
+                correct: 'A' 
+            },
+            // Q11: Addition (Moreover) - New library has books + digital resources
+            { 
+                q: "The newly inaugurated city library facility boasts an impressive physical collection of over 50,000 volumes, covering everything from classic literature and specialized reference works to modern bestsellers and children's books, reflecting the diverse interests of the community it serves. The architects designed the new building with high ceilings and ample reading spaces to encourage patrons to linger and enjoy the quiet atmosphere of scholarship and contemplation. _______, the library offers comprehensive access to a vast network of digital databases, e-books, and academic journals that can be accessed remotely by any cardholder, greatly expanding its utility beyond the physical walls.",
+                options: ["A. Specifically,", "B. Likewise,", "C. Therefore,", "D. Moreover,"], 
+                hint: "The second sentence introduces an additional feature (digital resources) to supplement the existing feature (physical collection). The word must signal an addition.", 
+                solution: "The relationship is **Addition**. The second sentence adds a new, important feature (digital access) to the list of the library's attributes. **Moreover** correctly signals that a new, reinforcing point is being added. Correct Answer: D) Moreover", 
+                correct: 'D' 
+            },
+            // Q12: Example (Specifically) - Various techniques -> Sfumato and chiaroscuro
+            { 
+                q: "Leonardo da Vinci, one of the most celebrated figures of the Renaissance, employed a sophisticated array of artistic techniques in his painting to achieve the subtle and lifelike effects that continue to captivate audiences centuries later. His mastery lay not just in drafting and anatomy, but in carefully manipulating paint application and light representation to enhance the psychological depth of his subjects, a practice that set him apart from his contemporaries. _______, his innovative use of *sfumato*—a blurring of lines and colors to create smokiness—and *chiaroscuro*—the dramatic contrast between light and dark—are particularly evident in masterpieces such as the Mona Lisa.",
+                options: ["A. Likewise,", "B. Nevertheless,", "C. Specifically,", "D. Hence,"], 
+                hint: "The first sentence refers to a general category (various artistic techniques), and the second sentence cites precise examples (*sfumato* and *chiaroscuro*). The word must signal a precise illustration.", 
+                solution: "The relationship is **Illustration/Example**. The second sentence provides exact terms for the techniques mentioned generally in the first. **Specifically** correctly focuses the preceding general statement on particular examples. Correct Answer: C) Specifically", 
+                correct: 'C' 
+            },
+            // Q13: Concession (Admittedly) - Process slow but results superior
+            { 
+                q: "The ancient method of mosaic creation, involving the meticulous placement of thousands of tiny, hand-cut stone or glass tiles (*tesserae*) to form an image, is a slow and arduous process that can take a skilled artisan many years to complete a single large-scale floor or wall piece. The cost of labor and raw materials for such projects often exceeds that of modern, manufactured tilework by a factor of ten, limiting its feasibility for most contemporary commercial applications. _______, the resulting artworks possess an unparalleled depth of color and luminescence, achieving a level of durability and artistic richness that mass-produced alternatives simply cannot replicate.",
+                options: ["A. Consequently,", "B. For instance,", "C. Admittedly,", "D. On the contrary,"], 
+                hint: "The first sentence lists negative aspects (slow, arduous, costly). The second sentence introduces a counter-argument (superior results). The word must signal a concession before a counter-claim.", 
+                solution: "The relationship is **Concession**. The second sentence offers an acknowledgement of the drawbacks, followed by a point that outweighs them. **Admittedly** (or 'Even so') is often used to grant a negative point before making a stronger, positive counter-claim. Correct Answer: C) Admittedly", 
+                correct: 'C' 
+            },
+            // Q14: Cause/Result (Therefore) - All data confirmed X -> X must be true
+            { 
+                q: "The meteorological data collected from the remote atmospheric monitoring station consistently indicated a significant and accelerating decrease in the ambient level of ozone concentration over the southern hemisphere across three successive measurement cycles. These consistent findings were independently corroborated by satellite imagery and ground-based spectroscopic readings, confirming that the protective layer was thinning far more rapidly than previously projected by computational models. _______, the international research consortium issued an urgent advisory to governments worldwide, warning that immediate and aggressive policy changes regarding ozone-depleting substances were mandatory to avert catastrophic environmental damage.",
+                options: ["A. Therefore,", "B. However,", "C. Similarly,", "D. In other words,"], 
+                hint: "The first sentence establishes irrefutable evidence (all data confirmed thinning ozone). The second sentence describes the action taken as a logical result of that evidence. The word must signal a deduction.", 
+                solution: "The relationship is **Premise to Conclusion/Cause and Result**. The confirmed data (premise/cause) leads directly to the urgent advisory (conclusion/result). **Therefore** correctly signals this logical deduction. Correct Answer: A) Therefore", 
+                correct: 'A' 
+            },
+            // Q15: Contrast (On the contrary) - Expected failure -> Huge success
+            { 
+                q: "Before its theatrical debut, the film adaptation of the critically acclaimed historical novel was widely panned by entertainment analysts and industry insiders, who pointed to poor early screening results and a bloated production budget as indicators of certain box-office failure. Many experts forecast that the movie would struggle to recoup even half of its massive investment and warned the studio executives to brace for a public relations disaster and substantial financial losses. _______, the film became a surprise global phenomenon, breaking multiple summer ticket sales records and earning rave reviews from general audiences who appreciated its dramatic narrative and stunning visual effects.",
+                options: ["A. On the contrary,", "B. Furthermore,", "C. Consequently,", "D. For example,"], 
+                hint: "The first sentence establishes a prediction (failure), and the second sentence immediately presents the complete opposite outcome (huge success). The word must signal a sharp contradiction.", 
+                solution: "The relationship is **Direct Contrast/Contradiction**. The predicted failure is negated by the actual success. **On the contrary** is the strongest signal for introducing an idea that is the exact opposite of what was just stated or implied. Correct Answer: A) On the contrary", 
+                correct: 'A' 
+            },
+            // Q16: Similarity (In the same way) - Coach motivates athletes -> Mentor inspires students
+            { 
+                q: "A professional athletic coach plays a multi-faceted role beyond simple instruction, often serving as a psychological motivator who must understand the emotional needs and individual capabilities of each team member to maximize their performance on the field. A successful coach’s primary responsibility is to foster resilience, discipline, and a collective sense of purpose, ensuring that the athletes are mentally and physically prepared for the intense pressure of competition. _______, an academic mentor must also use targeted feedback and personal encouragement to help students navigate the intellectual challenges of advanced coursework and realize their full potential in their chosen scholarly fields.",
+                options: ["A. Nevertheless,", "B. Therefore,", "C. In the same way,", "D. Indeed,"], 
+                hint: "The first sentence describes the motivational role of a coach. The second sentence draws a parallel to the motivational role of an academic mentor. The word must signal a comparison.", 
+                solution: "The relationship is **Similarity/Comparison**. The second sentence draws a direct parallel between the function of a coach and the function of a mentor. **In the same way** correctly signals this comparison. Correct Answer: C) In the same way", 
+                correct: 'C' 
+            },
+            // Q17: Reinforcement (Indeed) - Experiment precise -> Accuracy verified
+            { 
+                q: "The meticulous double-blind study on cognitive processing exhibited a level of procedural precision rarely seen in behavioral science, with all variables strictly controlled and data collection automated to eliminate the possibility of human observer bias. The researchers followed a pre-registered protocol that detailed every step of the methodology, a commitment to rigor that earned the initial report high praise from skeptical critics across the discipline. _______, a subsequent independent replication of the experiment by a separate team using the exact same methods yielded virtually identical results, confirming the extraordinary accuracy and reliability of the original findings.",
+                options: ["A. However,", "B. Specifically,", "C. Consequently,", "D. Indeed,"], 
+                hint: "The second sentence provides even stronger evidence (independent replication) that supports and confirms the claim in the first sentence (high precision/rigor). The word must signal reinforcement.", 
+                solution: "The relationship is **Reinforcement**. The second sentence provides powerful, confirming evidence for the first sentence's claim of rigor. **Indeed** is used to emphasize or affirm a previous statement. Correct Answer: D) Indeed", 
+                correct: 'D' 
+            },
+            // Q18: Conclusion (In conclusion) - Summarize findings -> Final takeaway
+            { 
+                q: "The comprehensive analysis of urban sprawl across the Midwestern United States revealed that inefficient land-use policies and uncoordinated infrastructure projects have led to a significant increase in commuting times and a fragmentation of natural habitats over the last two decades. The research documented the correlation between these patterns and declining air quality in metropolitan areas, while also noting a measurable reduction in civic engagement among residents of the most rapidly expanded suburbs. Having examined the economic, environmental, and social costs of this development model, the study clearly defined the urgent need for regional planning reform. _______, the current trajectory is unsustainable and requires a unified, long-term strategic shift toward dense, mixed-use community development.",
+                options: ["A. In conclusion,", "B. Likewise,", "C. Moreover,", "D. That is,"], 
+                hint: "The blank precedes a final, overarching takeaway that summarizes the implications of the detailed findings presented in the preceding sentences. The word must signal a final summary.", 
+                solution: "The relationship is **Summary/Conclusion**. The sentence following the blank summarizes the entire preceding argument and delivers the final message. **In conclusion** correctly signals the end of the main discussion and the presentation of the final takeaway. Correct Answer: A) In conclusion", 
+                correct: 'A' 
+            },
+            // Q19: Sequence (Meanwhile) - Team preparing -> Crowd gathering
+            { 
+                q: "Inside the control room, the mission specialists were meticulously running through the final pre-launch checklist, scrutinizing every telemetry reading and diagnostic report to ensure all systems were fully operational for the complex deep-space probe deployment. The tension was palpable as the countdown clock ticked below T-minus ten minutes, demanding absolute focus from the highly trained technical staff responsible for the multi-billion dollar project. _______, outside the launch facility's perimeter, a massive crowd of spectators and media representatives gathered, shielded by layers of security, eagerly awaiting the spectacle of the rocket's ascent into the cloudless morning sky.",
+                options: ["A. Conversely,", "B. Meanwhile,", "C. Consequently,", "D. Therefore,"], 
+                hint: "The second sentence describes a simultaneous action happening in a different location (outside the facility) while the first action (inside the control room) is happening. The word must signal concurrent timing.", 
+                solution: "The relationship is **Sequence/Time (Concurrent)**. The actions inside and outside the facility are happening at the same time. **Meanwhile** correctly signals this simultaneous timing. Correct Answer: B) Meanwhile", 
+                correct: 'B' 
+            },
+            // Q20: Cause/Result (Thus) - Formula accounts for all variables -> Solution certain
+            { 
+                q: "The complex new mathematical model for predicting geomagnetic storms was built upon decades of observational data, incorporating a previously disregarded variable related to solar wind velocity and adjusting for the subtle influence of interstellar magnetic interference. By accounting for all known variables and their non-linear interactions, the revised formula achieved a predictive accuracy rate exceeding 98% in retrospective testing against historical storm events, a significant improvement over all preceding models. _______, for the first time, scientific teams could reliably forecast the onset and intensity of major geomagnetic events with a high degree of confidence, allowing power grid operators and satellite companies sufficient time to implement protective measures.",
+                options: ["A. Furthermore,", "B. Thus,", "C. Nevertheless,", "D. For example,"], 
+                hint: "The first sentence establishes the cause (the formula's high accuracy), and the second sentence details the logical and significant result (reliable forecasting is now possible). The word must signal a conclusion.", 
+                solution: "The relationship is **Cause and Result**. The model's high accuracy (cause) directly enables the new capability of reliable forecasting (result). **Thus** correctly signals the logical conclusion derived from the preceding evidence. Correct Answer: B) Thus", 
+                correct: 'B' 
+            }
+        ];
+
+        // Call renderHomePage to load the new content on initial page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHomePage();
+        });
+
+    </script>
+</body>
+</html>
